@@ -1,0 +1,17 @@
+---
+applications:
+  - name: sap-coach-app
+    memory: 512M
+    disk_quota: 1G
+    buildpacks:
+      - nodejs_buildpack
+    command: node server.js
+    instances: 1
+    health-check-type: http
+    health-check-http-endpoint: /
+    env:
+      NODE_ENV: production
+      ANTHROPIC_API_KEY: ((ANTHROPIC_API_KEY))
+      SUIVI_PATH: /home/vcap/app/Suivi
+    routes:
+      - route: sap-coach-app.cfapps.eu10.hana.ondemand.com
